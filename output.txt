@@ -1,0 +1,85 @@
+========================================
+AUTHENTICATION FLOW VERIFICATION
+========================================
+
+Testing Tool Used: Postman
+Server: http://localhost:3000
+Email Used: your_real_email@example.com
+
+
+========================================
+STEP 1: LOGIN
+Endpoint: POST /auth/login
+========================================
+
+Request Body:
+{
+  "email": "your_real_email@example.com",
+  "password": "password123"
+}
+
+Response:
+{
+  "message": "OTP sent",
+  "loginSessionId": "l4few3gd7jc"
+}
+
+Server Log:
+[OTP] Session l4few3gd7jc generated: 923565
+
+
+========================================
+STEP 2: VERIFY OTP
+Endpoint: POST /auth/verify-otp
+========================================
+
+Request Body:
+{
+  "loginSessionId": "l4few3gd7jc",
+  "otp": "923565"
+}
+
+Response:
+{
+  "message": "OTP verified"
+}
+
+Result:
+Session cookie `session_token` successfully created.
+
+
+========================================
+STEP 3: GENERATE JWT TOKEN
+Endpoint: POST /auth/token
+========================================
+
+Response:
+{
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InlvdXJfcmVhbF9lbWFpbEBleGFtcGxlLmNvbSIsInNlc3Npb25JZCI6Imw0ZmV3M2dkN2pjIiwiaWF0IjoxNzcwOTA4MTIxLCJleHAiOjE3NzA5MDkwMjF9.kpQwbjlUVLbKu0r38xTxY4OkirISCBmKIoReiDAJlv0",
+  "expires_in": 900
+}
+
+
+========================================
+STEP 4: ACCESS PROTECTED ROUTE
+Endpoint: GET /protected
+========================================
+
+Authorization Header:
+Bearer TOKEN = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+Response:
+{
+    "message": "Access granted",
+    "user": {
+        "email": "your_real_email@example.com",
+        "sessionId": "l4few3gd7jc",
+        "iat": 1770908121,
+        "exp": 1770909021
+    },
+    "success_flag": "FLAG-eW91cl9yZWFsX2VtYWlsQGV4YW1wbGUuY29tX0NPTVBMRVRFRF9BU1NJR05NRU5U"
+}
+
+========================================
+ASSIGNMENT COMPLETED SUCCESSFULLY
+========================================
